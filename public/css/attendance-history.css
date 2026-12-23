@@ -1,0 +1,329 @@
+/* Student attendance history */
+.history-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: #fff;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-tab:hover {
+  border-color: #c7d0dc;
+}
+
+.filter-tab.active {
+  border-color: var(--blue);
+  background: #eaf1ff;
+  color: var(--blue);
+}
+
+.filter-tab .tab-count {
+  color: inherit;
+  opacity: .75;
+  font-weight: 700;
+}
+
+.toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+
+.course-select {
+  height: 2.5rem;
+  padding: 0 .8rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  height: 2.5rem;
+  padding: 0 .9rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #fff;
+}
+
+.search-field:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
+.search-field span {
+  font-size: .8rem;
+  opacity: .55;
+}
+
+.search-field input {
+  width: 11.5rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: .8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-field input::placeholder {
+  color: #9aa4b2;
+}
+
+.history-panel {
+  margin-top: .4rem;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(31, 41, 55, .035);
+}
+
+.history-empty-state {
+  padding: 2.6rem 0;
+  color: var(--muted);
+  font-size: .85rem;
+  text-align: center;
+}
+
+.history-reason {
+  grid-column: 1 / -1;
+  margin: .6rem 0 0;
+  padding: .55rem .7rem;
+  border-radius: .5rem;
+  color: #a13a00;
+  background: #fff0d5;
+  font-size: .72rem;
+  line-height: 1.45;
+}
+
+/* Pagination bar — same component pattern used across the app. */
+.pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-top: .5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.page-size-select {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.page-size-select select {
+  height: 2.2rem;
+  padding: 0 .5rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 600;
+  background: #fff;
+}
+
+.page-nav {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.page-nav button {
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: .76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.page-nav button:hover:not(:disabled) {
+  border-color: #c7d0dc;
+}
+
+.page-nav button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 575.98px) {
+  .pagination-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toolbar-controls {
+    width: 100%;
+  }
+
+  .course-select {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .search-field {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .search-field input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.history-panel .table-row {
+  grid-template-columns: 8rem minmax(0, 1fr) 7rem;
+}
+
+.history-panel .table-row > span:first-child small,
+.history-panel .table-row > span:nth-child(2) small {
+  display: block;
+  color: var(--muted);
+}
+
+.history-panel .table-row > span:last-child {
+  justify-self: end;
+}
+
+.history-note {
+  grid-column: 2 / -1;
+  margin: -.2rem 0 0;
+  color: var(--muted);
+  font-size: .7rem;
+  line-height: 1.45;
+}
+
+.history-panel .history-reason {
+  grid-column: 2 / -1;
+  margin-top: 0;
+}
+
+.history-note.absent {
+  color: #b42318;
+}
+
+.status.excused { color: #6d28d9; background: #f1ebff; }
+.status.pending { color: #1d4ed8; background: #eaf1ff; }
+.status.awaiting { color: #7a8494; background: #edf1f5; }
+.status.cancelled { color: #7a8494; background: #f3f4f6; }
+
+.card-icon.red { background: var(--red-bg); color: var(--red); }
+.progress.low span { background: var(--red); }
+.text-warning-strong { color: var(--red) !important; font-weight: 600; }
+
+@media (max-width: 575.98px) {
+  .history-panel .table-row { grid-template-columns: 1fr auto; }
+  .history-panel .table-row > span:first-child { grid-column: 1 / -1; }
+  .history-note, .history-panel .history-reason { grid-column: 1 / -1; }
+}
+
+/* Pagination: range sits beside the page-size picker */
+.pagination-bar .page-range {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: .78rem;
+  white-space: nowrap;
+}
+#page-indicator { white-space: nowrap; }
+
+/* Phone layout: each record becomes a small card */
+@media (max-width: 575.98px) {
+  .history-panel { padding: .9rem 1rem; }
+  .history-panel .table-head { display: none; }
+
+  .history-panel .history-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "class status"
+      "date  date";
+    row-gap: .3rem;
+    column-gap: .75rem;
+    align-items: start;
+  }
+  .history-row .h-class { grid-area: class; min-width: 0; }
+  .history-row .h-status { grid-area: status; justify-self: end; }
+  .history-row .h-date {
+    grid-area: date;
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: .72rem;
+  }
+  /* "27 Oct 2026 · Tue, 8:00 AM" on one line */
+  .history-panel .table-row.history-row > span.h-date small { display: inline; }
+  .history-panel .table-row.history-row > span.h-date small::before { content: " · "; }
+
+  .pagination-bar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "size range"
+      "nav  nav";
+    align-items: center;
+    row-gap: .75rem;
+    column-gap: .5rem;
+  }
+  .pagination-bar .page-size-select { grid-area: size; font-size: .72rem; }
+  .pagination-bar .page-range { grid-area: range; justify-self: end; font-size: .72rem; }
+  .pagination-bar .page-nav {
+    grid-area: nav;
+    justify-content: space-between;
+    width: 100%;
+    font-size: .72rem;
+  }
+  .page-nav button { padding: .45rem .7rem; font-size: .72rem; }
+}
+
+/* Phones: the two summary cards sit side by side */
+@media (max-width: 639.98px) {
+  .summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .summary-card { min-height: 0; padding: .95rem .9rem; }
+  .summary-card p { margin: .6rem 0 .35rem; font-size: .74rem; }
+  .summary-card strong { margin-bottom: .55rem; font-size: 1.65rem; }
+  .summary-card strong span { font-size: .85rem; }
+  .summary-card small { display: block; font-size: .66rem; line-height: 1.4; }
+  .summary-card .progress { margin-bottom: .5rem; }
+}
+
+@media (min-width: 900px) {
+  .summary-cards { max-width: none; }
+}

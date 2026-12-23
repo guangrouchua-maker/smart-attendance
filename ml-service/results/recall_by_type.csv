@@ -1,0 +1,6 @@
+fraud_type,Rules only,ML only,Rules + ML,count
+proxy_shared_device,1.0,0.8,1.0,10
+proxy_second_device,0.0,0.0,0.0,35
+relayed_qr,0.048,0.81,0.81,21
+gps_spoofing,0.0,0.565,0.565,23
+late_only,0.933,0.4,1.0,15

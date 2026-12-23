@@ -1,0 +1,96 @@
+
+.reset-submit {
+  width: 100%;
+  margin-top: 1.4rem;
+}
+
+.reset-label-gap {
+  margin-top: 1.1rem !important;
+}
+
+.reset-confirm {
+  text-align: center;
+}
+
+.reset-confirm-icon {
+  display: inline-grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-bottom: 1rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--green);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.reset-confirm h2 {
+  margin-bottom: .6rem;
+}
+
+.reset-confirm p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+.reset-confirm .primary-button {
+  width: 100%;
+  margin-top: .6rem;
+}
+
+.reset-small {
+  font-size: .78rem !important;
+}
+
+.reset-debug {
+  padding: .6rem .8rem;
+  border: 1px dashed #f5d9b2;
+  border-radius: .5rem;
+  background: #fffaf2;
+  color: #8b5a10 !important;
+  font-size: .76rem !important;
+}
+
+.reset-debug a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.password-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .3rem .8rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .76rem;
+}
+
+.password-checklist li {
+  color: var(--muted);
+}
+
+.password-checklist li::before {
+  content: '○';
+  display: inline-block;
+  width: 1.1rem;
+  color: #b6bfcc;
+}
+
+.password-checklist li.met {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.password-checklist li.met::before {
+  content: '✓';
+  color: var(--green);
+}
+
+.form-error a {
+  color: var(--red);
+  text-decoration: underline;
+}

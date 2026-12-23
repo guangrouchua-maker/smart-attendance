@@ -1,0 +1,303 @@
+
+
+    .scan-shell {
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    .scan-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4.4rem;
+      padding: 0 1.3rem;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .cancel-link {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 600;
+    }
+
+    .cancel-link:hover {
+      color: var(--blue);
+    }
+
+    .scan-main {
+      display: grid;
+      justify-items: center;
+      padding: 2.4rem 1.2rem 3rem;
+    }
+
+    .scan-card {
+      width: 100%;
+      max-width: 28rem;
+      padding: 2.1rem 1.7rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(31, 41, 55, .035);
+      text-align: center;
+    }
+
+    .scan-step h1 {
+      margin: 0 0 .6rem;
+      font-size: 1.4rem;
+      letter-spacing: -.03em;
+    }
+
+    .scan-step > p {
+      margin: 0 auto;
+      max-width: 22rem;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.55;
+    }
+
+    .camera-frame {
+      position: relative;
+      width: 100%;
+      max-width: 16rem;
+      aspect-ratio: 1 / 1;
+      margin: 1.6rem auto 1.3rem;
+      border-radius: 1.2rem;
+      background: linear-gradient(160deg, #0c2858, #16305e);
+      overflow: hidden;
+    }
+
+    .camera-corner {
+      position: absolute;
+      width: 2rem;
+      height: 2rem;
+      border: 3px solid #fff;
+      opacity: .85;
+    }
+
+    .camera-corner.tl {
+      top: 1rem;
+      left: 1rem;
+      border-right: 0;
+      border-bottom: 0;
+      border-top-left-radius: .5rem;
+    }
+
+    .camera-corner.tr {
+      top: 1rem;
+      right: 1rem;
+      border-left: 0;
+      border-bottom: 0;
+      border-top-right-radius: .5rem;
+    }
+
+    .camera-corner.bl {
+      bottom: 1rem;
+      left: 1rem;
+      border-right: 0;
+      border-top: 0;
+      border-bottom-left-radius: .5rem;
+    }
+
+    .camera-corner.br {
+      bottom: 1rem;
+      right: 1rem;
+      border-left: 0;
+      border-top: 0;
+      border-bottom-right-radius: .5rem;
+    }
+
+    .scan-line {
+      position: absolute;
+      top: 1.4rem;
+      left: 1.4rem;
+      right: 1.4rem;
+      height: .16rem;
+      border-radius: 1rem;
+      background: linear-gradient(90deg, transparent, #8cf0b1, transparent);
+      box-shadow: 0 0 12px 2px rgba(140, 240, 177, .5);
+      animation: scan-sweep 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scan-sweep {
+      0%, 100% { top: 1.4rem; }
+      50% { top: calc(100% - 1.6rem); }
+    }
+
+    #step-scan .camera-hint {
+      margin: 0 0 2rem;
+      color: var(--muted);
+      font-size: .72rem;
+      text-align: center;
+    }
+
+    .flow-note {
+      margin: 1.1rem auto 0;
+      max-width: 22rem;
+      color: #94a3b8;
+      font-size: .72rem;
+      line-height: 1.5;
+    }
+
+    /* Step 2: location permission */
+
+    .step-icon {
+      display: grid;
+      place-items: center;
+      width: 4rem;
+      height: 4rem;
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      font-size: 1.7rem;
+    }
+
+    .step-icon.permission {
+      background: #eaf1ff;
+      color: var(--blue);
+    }
+
+    .step-icon.result {
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .step-icon.denied {
+      background: var(--red-bg);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    #simulate-expired-btn {
+      margin-top: 1rem;
+    }
+
+    .permission-copy {
+      margin-top: .8rem !important;
+    }
+
+    .step-actions {
+      display: grid;
+      gap: .65rem;
+      margin-top: 1.5rem;
+    }
+
+    .text-link-button {
+      padding: .4rem;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .text-link-button:hover {
+      color: var(--blue);
+    }
+
+    .permission-denied {
+      margin-top: 1.1rem;
+      padding: .9rem 1rem;
+      border-radius: .6rem;
+      background: var(--red-bg);
+      color: var(--red);
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+
+    .permission-denied p {
+      margin: 0 0 .5rem;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .permission-denied .text-link-button {
+      color: var(--red);
+    }
+
+    .permission-denied .text-link-button:hover {
+      color: #a10000;
+    }
+
+    /* Step 3: verifying (transitional) */
+
+    .verifying-spinner {
+      width: 2.8rem;
+      height: 2.8rem;
+      margin: .6rem auto 1.3rem;
+      border: 3px solid #e8edf5;
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Step 4: result */
+
+    .result-card {
+      display: grid;
+      gap: .7rem;
+      margin: 1.5rem 0 1.2rem;
+      padding: 1.1rem 1.3rem;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: #fafbfd;
+      text-align: left;
+    }
+
+    .result-card > div {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem;
+      font-size: .82rem;
+    }
+
+    .result-card span {
+      color: var(--muted);
+    }
+
+    .result-card strong {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .result-note {
+      padding: .8rem .95rem;
+      border-radius: .6rem;
+      background: #eaf1ff;
+      color: #123d80;
+      font-size: .76rem !important;
+      line-height: 1.5;
+      text-align: left !important;
+      max-width: none !important;
+    }
+
+    .scan-card .primary-button {
+      width: 100%;
+      margin-top: 1.4rem;
+    }
+
+    #simulate-scan-btn,
+    .step-actions .primary-button {
+      margin-top: 0;
+    }
+
+.camera-frame #qr-reader{position:absolute;inset:0;border:0!important}
+.camera-frame #qr-reader video{width:100%!important;height:100%!important;object-fit:cover}
+.camera-frame #qr-reader img,.camera-frame #qr-reader__dashboard{display:none!important}
+.camera-frame.live .scan-line{display:none}
+.camera-status{min-height:1.2rem}
+
+.camera-frame.live .camera-corner{opacity:.55}
+.camera-frame #qr-reader__scan_region{height:100%}
+.zoom-wrap{display:flex;align-items:center;gap:.6rem;max-width:16rem;margin:-1.2rem auto 1.4rem;color:var(--muted);font-weight:700}
+.zoom-wrap input{flex:1;accent-color:var(--blue)}
+
+#step-scan .camera-hint { margin: .9rem 0 1rem; }
+#step-scan .zoom-wrap { margin: 0 auto 1rem; }
+#step-scan > .flow-note { margin: 1.1rem auto 0; }

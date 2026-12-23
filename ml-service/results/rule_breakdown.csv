@@ -1,0 +1,4 @@
+,flagged,TP,FP,FN,TN,precision,recall,f1,false_positive_rate
+Shared identifier (device_reuse),50.0,10.0,40.0,94.0,4515.0,0.2,0.096,0.13,0.0088
+Late pattern (late_checkin_pattern),73.0,15.0,58.0,89.0,4497.0,0.205,0.144,0.169,0.0127
+Repeated flags as a stand-alone trigger (original design),229.0,22.0,207.0,82.0,4348.0,0.096,0.212,0.132,0.0454

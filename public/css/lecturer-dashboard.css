@@ -1,0 +1,442 @@
+
+    .notification-wrap {
+      position: relative;
+    }
+
+    .notification-panel {
+      position: absolute;
+      top: calc(100% + .6rem);
+      right: 0;
+      width: 21rem;
+      max-width: calc(100vw - 2rem);
+      max-height: 25rem;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: #fff;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, .16);
+      z-index: 40;
+      text-align: left;
+    }
+
+    .notification-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem;
+      padding: .9rem 1rem .75rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .mark-all-link {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mark-all-link:hover {
+      text-decoration: underline;
+    }
+
+    .notification-list {
+      display: grid;
+    }
+
+    .notification-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+      padding: .85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .notification-item:last-child {
+      border-bottom: 0;
+    }
+
+    .notification-item:hover {
+      background: #fafbfd;
+    }
+
+    .notification-item[data-unread="true"] {
+      background: #f5f9ff;
+    }
+
+    .notification-item[data-unread="true"]:hover {
+      background: #eef4ff;
+    }
+
+    .notification-unread-dot {
+      flex: 0 0 auto;
+      width: .5rem;
+      height: .5rem;
+      margin-top: .4rem;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .notification-item[data-unread="false"] .notification-unread-dot {
+      background: transparent;
+    }
+
+    .notification-body {
+      display: grid;
+      gap: .35rem;
+      min-width: 0;
+    }
+
+    .notification-item strong {
+      color: var(--ink);
+      font-size: .82rem;
+    }
+
+    .notification-meta {
+      color: var(--muted);
+      font-size: .71rem;
+    }
+
+    .notification-reason {
+      padding: .5rem .65rem;
+      border-radius: .5rem;
+      color: #a13a00;
+      background: #fff0d5;
+      font-size: .72rem;
+      line-height: 1.45;
+    }
+
+    .notification-empty {
+      padding: 1.6rem 1rem;
+      color: var(--muted);
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    .notification-panel-footer {
+      padding: .7rem 1rem;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .notification-panel-footer a {
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .notification-panel-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 575.98px) {
+      .notification-panel {
+        position: fixed;
+        top: 4.9rem;
+        left: 1rem;
+        right: 1rem;
+        width: auto;
+      }
+    }
+
+    .lecturer-summary .summary-card {
+      min-height: 9.5rem;
+      height: 100%;
+    }
+
+    .create-session {
+      width: max-content;
+      min-height: 2.7rem;
+      font-size: .78rem;
+    }
+
+    .card-icon.amber {
+      background: #fff4df;
+      color: #d97706;
+    }
+
+    .lecturer-session {
+      background: linear-gradient(125deg, #0d326d, #2563eb);
+    }
+
+    .session-stats {
+      display: flex;
+      gap: 1.2rem;
+      margin: 1.2rem 0;
+    }
+
+    .session-stats span {
+      display: grid;
+      gap: .15rem;
+      color: #c7dcff;
+      font-size: .68rem;
+    }
+
+    .session-stats strong {
+      color: #fff;
+      font-size: 1.08rem;
+    }
+
+    .session-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.15rem;
+      padding: .75rem 1rem;
+      border: 1px solid rgba(255, 255, 255, .45);
+      border-radius: .55rem;
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .session-timer {
+      display: grid;
+      align-content: center;
+      place-items: center;
+      gap: .5rem;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: .7rem;
+      background: rgba(255, 255, 255, .08);
+      text-align: center;
+    }
+
+    .session-timer small,
+    .session-timer span {
+      color: #c7dcff;
+      font-size: .63rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+    }
+
+    .session-timer strong {
+      font-size: 1.65rem;
+      letter-spacing: -.05em;
+    }
+
+    .lecturer-grid-wrap {
+      display: flow-root;
+      margin-top: .85rem;
+    }
+
+    @media (min-width: 900px) {
+      .lecturer-grid-wrap {
+        margin-top: 1rem;
+      }
+    }
+
+    .lecturer-grid .recent-panel,
+    .lecturer-grid .review-panel {
+      margin-top: 0;
+      height: 100%;
+    }
+
+    .lecturer-row {
+      grid-template-columns: 1.35fr 1fr auto;
+    }
+
+    .status.closed {
+      color: #556274;
+      background: #edf1f5;
+    }
+
+    .status.active-status {
+      color: #1d4ed8;
+      background: #eaf1ff;
+    }
+
+    .review-panel {
+      padding: 1.2rem;
+      border: 1px solid #f5d9b2;
+      border-radius: .9rem;
+      background: #fffaf2;
+    }
+
+    .review-count {
+      display: grid;
+      width: 1.55rem;
+      height: 1.55rem;
+      place-items: center;
+      border-radius: 50%;
+      color: #a84e08;
+      background: #fff0d5;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .review-item {
+      display: flex;
+      gap: .8rem;
+      padding: .7rem 0 1rem;
+      border-bottom: 1px solid #f2dfc5;
+    }
+
+    .review-item:last-of-type {
+      border-bottom: 0;
+      padding-bottom: .2rem;
+    }
+
+    .warning-icon {
+      display: grid;
+      flex: 0 0 auto;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      border-radius: .55rem;
+      color: #d97706;
+      background: #fff0d5;
+      font-weight: 700;
+    }
+
+    .review-item strong {
+      font-size: .82rem;
+    }
+
+    .review-item p {
+      margin: .3rem 0 .55rem;
+      color: var(--muted);
+      font-size: .73rem;
+      line-height: 1.45;
+    }
+
+    .review-item a {
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .review-note {
+      margin: .85rem 0 0;
+      color: #8b7659;
+      font-size: .7rem;
+      line-height: 1.45;
+    }
+
+    .review-viewall {
+      display: inline-block;
+      margin-top: .65rem;
+      color: var(--blue);
+      font-size: .74rem;
+      font-weight: 700;
+    }
+
+    .review-viewall:hover {
+      text-decoration: underline;
+    }
+
+/* Live dashboard additions */
+.summary-card-link {
+  display: block;
+  height: 100%;
+}
+
+.summary-card-link .summary-card {
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.summary-card-link:hover .summary-card {
+  border-color: #f5d9b2;
+  box-shadow: 0 6px 18px rgba(217, 119, 6, .1);
+}
+
+.session-stats {
+  flex-wrap: wrap;
+}
+
+.more-active {
+  margin: .9rem 0 0;
+  color: #c7dcff;
+  font-size: .74rem;
+}
+
+.more-active a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.session-actions form {
+  margin: 0;
+}
+
+/* No session open: calmer panel, grey status dot */
+.idle-session {
+  background: linear-gradient(125deg, #1e3a66, #3b5f9e);
+}
+
+.live-badge.idle i {
+  background: #c7dcff;
+  box-shadow: none;
+}
+
+.next-label {
+  margin: 0 0 .3rem;
+  color: #c7dcff;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.timer-date {
+  font-size: 1.2rem !important;
+  letter-spacing: -.02em !important;
+}
+
+/* Recent sessions rows are links to the roster */
+a.table-row.lecturer-row {
+  color: inherit;
+  transition: background .15s;
+}
+
+a.table-row.lecturer-row:hover {
+  background: #f7f9fc;
+}
+
+.lecturer-row > span:first-child strong,
+.lecturer-row > span:first-child small {
+  display: block;
+}
+
+.lecturer-row > span:first-child small {
+  margin-top: .12rem;
+  color: var(--muted);
+}
+
+.row-flag {
+  display: block;
+  margin-top: .15rem;
+  color: #a84e08;
+  font-weight: 600;
+}
+
+.empty-note,
+.review-empty {
+  margin: .6rem 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.review-sid {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 500;
+}
+
+.review-item p.review-meta {
+  margin: .15rem 0 .35rem;
+  font-size: .7rem;
+}
